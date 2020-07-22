@@ -4,7 +4,7 @@ Requires Harmony
 
 copy the CompToggleFireMode.dll from the bin/Debug folder to your mods Assemblies folder
 
-simpley add the CompToggleFireMode.CompProperties_ToggleFireMode to your weapon, and as many verbs as you want it to have
+simply add the CompToggleFireMode.CompProperties_ToggleFireMode to your weapon, and as many verbs as you want it to have
 
 Example gun
 
