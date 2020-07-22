@@ -74,22 +74,6 @@ Example gun
       </li>
       <li>
         <verbClass>Verb_Shoot</verbClass>
-        <label>Incendiary Shell</label>
-        <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_IncendiaryLauncher</defaultProjectile>
-        <warmupTime>3.5</warmupTime>
-        <range>23.9</range>
-        <forcedMissRadius>1.9</forcedMissRadius>
-        <burstShotCount>1</burstShotCount>
-        <soundCast>Shot_IncendiaryLauncher</soundCast>
-        <soundCastTail>GunTail_Medium</soundCastTail>
-        <muzzleFlashScale>14</muzzleFlashScale>
-        <targetParams>
-          <canTargetLocations>true</canTargetLocations>
-        </targetParams>
-      </li>
-      <li>
-        <verbClass>Verb_Shoot</verbClass>
         <label>EMP Shell</label>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_EMPLauncher</defaultProjectile>
