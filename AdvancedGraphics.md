@@ -12,5 +12,5 @@ Allows Weapons to utilize multiple possible graphics, can either be controlled b
 			</li> 
 		</comps>
 ```
-
-![example folder](https://gyazo.com/28da0a05226247e53406a8748fbb78ee)
+this example would choose randomly from the items in the image below, take note of the file path used
+![example folder](https://i.gyazo.com/28da0a05226247e53406a8748fbb78ee.png)
