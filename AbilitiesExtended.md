@@ -21,7 +21,7 @@ abilites themselves are define like this
         <verbProperties Class="AbilitesExtended.VerbProperties_EquipmentAbility">
             <verbClass>AbilitesExtended.Verb_ShootEquipment</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+            <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
             <defaultProjectile>AvP_Bullet_M42AGrenade</defaultProjectile>
             <warmupTime>0.75</warmupTime>
             <burstShotCount>1</burstShotCount>
