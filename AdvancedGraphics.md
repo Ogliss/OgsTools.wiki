@@ -24,8 +24,10 @@ this example would choose randomly from the items in the image below, take note 
 		<comps>    
 			<li Class="AdvancedGraphics.CompProperties_AdvancedGraphic">
 				<quality>true</quality>
-				<onlyArtable>true</onlyArtable> <!-- Default = False, if true, only items with Art will be allowed randomized graphics -->
-				<minQuality>Good</minQuality> <!-- this is an optional field to control the minimum quality required for different graphics to be used -->
+				<onlyArtable>true</onlyArtable> 
+				<!-- Default = False, if true, only items with Art will be allowed randomized graphics -->
+				<minQuality>Good</minQuality> 
+				<!-- this is an optional field to control the minimum quality required for different graphics to be used -->
 			</li> 
 		</comps>
 ```
