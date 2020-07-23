@@ -3,9 +3,13 @@ Welcome to the OgsTools wiki!
 a collection of mod tools for RimWorld
 
 AbilitiesExtended allows weapons/apparel to give pawns abilities
+
 AdvancedGraphics handles random graphics for weapons apparel, so say you wanna have 4 variants of an item that use the same def, can be random or based on quality
+
 animated projectile is for animating projectiles, like flamers fire, etc
+
 OgsCompActivateableEffect is based on the one from jecstools, but ive fixed comparability with Roolo's Dual Wield and with OgsCompOversizedSizedWeapon
+
 OgsCompOversizedSizedWeapon is based on the one from jecstools, but ive fixed comparability with Roolo's Dual Wield and with OgsCompActivateableEffect
 PawnGrower is a comp for plants that grows pawns
 toggledef and slotloadable are slightly modified versions of jecs ones
