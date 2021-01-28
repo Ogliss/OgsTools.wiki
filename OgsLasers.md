@@ -206,7 +206,7 @@ blood motes thrown on Pawn impact
     </mote>
   </ThingDef>
 ```
-Example final laser and weapon def
+Example final laser
 ```xml
 <!-- ====================== Las Blast ===================== -->
 <ThingDef ParentName="Bullet_LaserGeneric" Class="OgsLasers.LaserBeamDef">
@@ -225,11 +225,15 @@ Example final laser and weapon def
 	</projectile>
 </ThingDef>
  
+```
+Example weapon def
+```xml
 <!-- ====================== Lasgun ===================== -->
 <ThingDef ParentName="BaseHumanMakeableGun">
 	<defName>Gun_Lasgun</defName>
 	<label>lasgun</label>
-	<description>The Lasgun, also sometimes referred to as a Lasrifle, is a directed-energy antipersonnel weapon used by the military forces of the Imperium of Man, and it is the most common and widely-used type of laser weapon in the galaxy. Lasguns are reliable, easy to maintain and to produce, and are readily available on most worlds. The Lasgun is strong enough to take an ordinary human arm off with one shot but is not as effective against the more durable alien bodies and stronger types of personal armour. A Lasgun's beam also cauterizes the wounds it inflicts due to the immense heat given off by the shot.<graphicData>
+	<description>The Lasgun, also sometimes referred to as a Lasrifle, is a directed-energy antipersonnel weapon used by the military forces of the Imperium of Man, and it is the most common and widely-used type of laser weapon in the galaxy. Lasguns are reliable, easy to maintain and to produce, and are readily available on most worlds. The Lasgun is strong enough to take an ordinary human arm off with one shot but is not as effective against the more durable alien bodies and stronger types of personal armour. A Lasgun's beam also cauterizes the wounds it inflicts due to the immense heat given off by the shot.</description>
+	<graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ChargeRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
 	</graphicData>  
@@ -266,7 +270,7 @@ Example final laser and weapon def
 			<verbClass>Verb_Shoot</verbClass>
 			<label>B</label>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>Bullet_Lasgun</defaultProjectile>
+			<defaultProjectile>OGI_Bullet_LasGun</defaultProjectile>
 			<warmupTime>0.75</warmupTime>
 			<range>31</range>
 			<ticksBetweenBurstShots>20</ticksBetweenBurstShots>
