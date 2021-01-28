@@ -1,0 +1,315 @@
+OgsLasers is a standalone Laser weapon system.
+```xml
+  <ThingDef>
+    <defName>BeamGraphic</defName>
+    <thingClass>OgsLasers.LaserBeamGraphic</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <label>laser beam</label>
+    
+    <category>Projectile</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <useHitPoints>False</useHitPoints>
+    <neverMultiSelect>True</neverMultiSelect>
+  </ThingDef>
+```
+
+```xml
+  <ThingDef Abstract="True" Name="Bullet_LaserBase" ParentName="BaseBullet">
+    <thingClass>OgsLasers.LaserBeam</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <beamGraphic>BeamGraphic</beamGraphic>
+   
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Mote/LongSparkThrown</texPath>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <explosionEffect>LaserImpact</explosionEffect>
+    <hitLivingEffect>LaserLivingImpact</hitLivingEffect>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <speed>10000</speed>
+    </projectile>
+    
+    <seam>0.25</seam>
+  </ThingDef>
+```
+
+```xml
+  <ThingDef Abstract="True" Name="Bullet_LaserGeneric" ParentName="Bullet_LaserBase">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Mote/LongSparkThrown</texPath>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+  </ThingDef>
+```
+
+```xml
+  <ThingDef ParentName="MoteBase">
+    <defName>Mote_BloodPuff</defName>
+    <graphicData>
+      <texPath>Things/Mote/BodyImpact</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <fadeInTime>0.04</fadeInTime>
+      <solidTime>0.25</solidTime>
+      <fadeOutTime>0.1</fadeOutTime>
+    </mote>
+  </ThingDef>
+```
+
+```xml
+  <ThingDef ParentName="MoteBase">
+    <defName>Mote_Blood_Puff</defName>
+    <graphicData>
+      <texPath>Things/Mote/BodyImpact</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <fadeInTime>0.04</fadeInTime>
+      <solidTime>0.25</solidTime>
+      <fadeOutTime>0.1</fadeOutTime>
+    </mote>
+  </ThingDef>
+```
+
+```xml
+  <EffecterDef Name="LaserImpact">
+    <defName>LaserImpact</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>Mote_SparkFlash</moteDef>
+        <positionLerpFactor>0.6</positionLerpFactor>
+        <chancePerTick>0.2</chancePerTick>
+        <scale>
+          <min>2.5</min>
+          <max>4.5</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>0.2</positionRadius>
+        <moteDef>Mote_AirPuff</moteDef>
+        <burstCount>
+          <min>4</min>
+          <max>5</max>
+        </burstCount>
+        <speed>
+          <min>0.4</min>
+          <max>0.8</max>
+        </speed>
+        <scale>
+          <min>0.5</min>
+          <max>0.8</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>0.02</positionRadius>
+        <moteDef>Mote_SparkThrownFast</moteDef>
+        <burstCount>
+          <min>4</min>
+          <max>5</max>
+        </burstCount>
+        <speed>
+          <min>3.3</min>
+          <max>5</max>
+        </speed>
+        <scale>
+          <min>0.1</min>
+          <max>0.2</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>0.02</positionRadius>
+        <moteDef>Mote_MicroSparksFast</moteDef>
+        <burstCount>
+          <min>1</min>
+          <max>1</max>
+        </burstCount>
+        <speed>
+          <min>0.3</min>
+          <max>0.4</max>
+        </speed>
+        <rotationRate>
+          <min>5</min>
+          <max>10</max>
+        </rotationRate>
+        <scale>
+          <min>0.3</min>
+          <max>0.5</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>0.1</positionRadius>
+        <moteDef>Mote_SparkFlash</moteDef>
+        <burstCount>
+          <min>1</min>
+          <max>1</max>
+        </burstCount>
+        <scale>
+          <min>0.9</min>
+          <max>1.3</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+    <offsetTowardsTarget><min>0.0</min><max>0.0</max></offsetTowardsTarget>
+    <positionRadius>0.01</positionRadius>
+  </EffecterDef>
+```
+
+```xml
+  <EffecterDef Name="LaserLivingImpact">
+    <defName>LaserLivingImpact</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>0.2</positionRadius>
+        <moteDef>Mote_AirPuff</moteDef>
+        <burstCount>
+          <min>4</min>
+          <max>5</max>
+        </burstCount>
+        <speed>
+          <min>0.4</min>
+          <max>0.8</max>
+        </speed>
+        <scale>
+          <min>0.5</min>
+          <max>0.8</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>0.05</positionRadius>
+        <moteDef>Mote_BloodPuff</moteDef>
+        <burstCount>
+          <min>4</min>
+          <max>7</max>
+        </burstCount>
+        <speed>
+          <min>0.5</min>
+          <max>2.0</max>
+        </speed>
+        <rotationRate>
+          <min>320</min>
+          <max>360</max>
+        </rotationRate>
+        <scale>
+          <min>0.2</min>
+          <max>0.85</max>
+        </scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+    <offsetTowardsTarget><min>0.0</min><max>0.0</max></offsetTowardsTarget>
+    <positionRadius>0.3</positionRadius>
+  </EffecterDef>
+```
+
+```xml
+<!-- ====================== Las Blast ===================== -->
+<ThingDef ParentName="Bullet_LaserGeneric" Class="OgsLasers.LaserBeamDef">
+	<defName>OGI_Bullet_LasGun</defName>
+	<label>las blast</label>
+	<description>A focused pinpoint laser beam which is strong enough to take an ordinary human arm off with one shot but is not as effective against the more durable alien bodies and stronger types of personal armour.</description>
+	<textures>
+		<li>Things/Projectile/Charge_Small</li>
+	</textures>
+	<seam>0</seam>
+	<projectile>
+		<damageDef>Bullet</damageDef>
+		<damageAmountBase>10</damageAmountBase>
+		<armorPenetrationBase>0.16</armorPenetrationBase>
+		<stoppingPower>1.25</stoppingPower>
+	</projectile>
+</ThingDef>
+ 
+<!-- ====================== Lasgun ===================== -->
+<ThingDef ParentName="BaseHumanMakeableGun">
+	<defName>Gun_Lasgun</defName>
+	<label>lasgun</label>
+	<description>The Lasgun, also sometimes referred to as a Lasrifle, is a directed-energy antipersonnel weapon used by the military forces of the Imperium of Man, and it is the most common and widely-used type of laser weapon in the galaxy. Lasguns are reliable, easy to maintain and to produce, and are readily available on most worlds. The Lasgun is strong enough to take an ordinary human arm off with one shot but is not as effective against the more durable alien bodies and stronger types of personal armour. A Lasgun's beam also cauterizes the wounds it inflicts due to the immense heat given off by the shot.<graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ChargeRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+	</graphicData>  
+	<soundInteract>Interact_Rifle</soundInteract>
+	<statBases>
+		<WorkToMake>47500</WorkToMake>
+		<Mass>3.5</Mass>
+		<AccuracyTouch>0.65</AccuracyTouch>
+		<AccuracyShort>0.75</AccuracyShort>
+		<AccuracyMedium>0.70</AccuracyMedium>
+		<AccuracyLong>0.60</AccuracyLong>
+		<RangedWeapon_Cooldown>1.50</RangedWeapon_Cooldown>
+	</statBases>
+	<techLevel>Spacer</techLevel>
+	<costList>
+		<Steel>75</Steel>
+		<Plasteel>30</Plasteel>
+		<ComponentIndustrial>4</ComponentIndustrial>
+	</costList>
+	<recipeMaker>
+		<skillRequirements>
+			<Crafting>7</Crafting>
+		</skillRequirements>
+	</recipeMaker>
+	<weaponTags>
+		<li>Lasgun</li>
+	</weaponTags>
+	<tradeTags>
+		<li>Lasgun</li>
+	</tradeTags>
+	<generateCommonality>1.0</generateCommonality>
+	<verbs>
+		<li>
+			<verbClass>Verb_Shoot</verbClass>
+			<label>B</label>
+			<hasStandardCommand>true</hasStandardCommand>
+			<defaultProjectile>OGI_Bullet_LasGun</defaultProjectile>
+			<warmupTime>0.75</warmupTime>
+			<range>31</range>
+			<ticksBetweenBurstShots>20</ticksBetweenBurstShots>
+			<burstShotCount>3</burstShotCount>
+			<soundCast>Shot_ChargeRifle</soundCast>
+			<soundCastTail>GunTail_Medium</soundCastTail>
+			<muzzleFlashScale>14</muzzleFlashScale>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
+		</li>
+	</verbs>
+	<tools>
+		<li>
+			<label>stock</label>
+			<capacities>
+				<li>Blunt</li>
+			</capacities>
+			<power>9</power>
+			<cooldownTime>1.8</cooldownTime>
+		</li>
+		<li>
+			<label>barrel</label>
+			<capacities>
+				<li>Blunt</li>
+			</capacities>
+			<power>10</power>
+			<cooldownTime>1.9</cooldownTime>
+		</li>
+	</tools>
+</ThingDef>
+ ```
