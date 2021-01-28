@@ -1,4 +1,5 @@
 OgsLasers is a standalone Laser weapon system.
+First, you need your Beam graphic
 ```xml
   <ThingDef>
     <defName>BeamGraphic</defName>
@@ -13,13 +14,12 @@ OgsLasers is a standalone Laser weapon system.
     <neverMultiSelect>True</neverMultiSelect>
   </ThingDef>
 ```
-
+Now for the Bullet ThingDefs, i like to use an Abstract parent def
 ```xml
   <ThingDef Abstract="True" Name="Bullet_LaserBase" ParentName="BaseBullet">
     <thingClass>OgsLasers.LaserBeam</thingClass>
     <drawOffscreen>true</drawOffscreen>
     <beamGraphic>BeamGraphic</beamGraphic>
-   
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
       <texPath>Things/Mote/LongSparkThrown</texPath>
@@ -36,7 +36,7 @@ OgsLasers is a standalone Laser weapon system.
     <seam>0.25</seam>
   </ThingDef>
 ```
-
+Now the base Laser Abstract is set up, i add another for Standard laser beams
 ```xml
   <ThingDef Abstract="True" Name="Bullet_LaserGeneric" ParentName="Bullet_LaserBase">
     <graphicData>
@@ -47,37 +47,8 @@ OgsLasers is a standalone Laser weapon system.
     </graphicData>
   </ThingDef>
 ```
-
-```xml
-  <ThingDef ParentName="MoteBase">
-    <defName>Mote_BloodPuff</defName>
-    <graphicData>
-      <texPath>Things/Mote/BodyImpact</texPath>
-    </graphicData>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
-    <mote>
-      <fadeInTime>0.04</fadeInTime>
-      <solidTime>0.25</solidTime>
-      <fadeOutTime>0.1</fadeOutTime>
-    </mote>
-  </ThingDef>
-```
-
-```xml
-  <ThingDef ParentName="MoteBase">
-    <defName>Mote_Blood_Puff</defName>
-    <graphicData>
-      <texPath>Things/Mote/BodyImpact</texPath>
-    </graphicData>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
-    <mote>
-      <fadeInTime>0.04</fadeInTime>
-      <solidTime>0.25</solidTime>
-      <fadeOutTime>0.1</fadeOutTime>
-    </mote>
-  </ThingDef>
-```
-
+These are the impact effects that i use, you can use these or make your own.
+this is the impact effect on Non living entities/tiles
 ```xml
   <EffecterDef Name="LaserImpact">
     <defName>LaserImpact</defName>
@@ -170,7 +141,7 @@ OgsLasers is a standalone Laser weapon system.
     <positionRadius>0.01</positionRadius>
   </EffecterDef>
 ```
-
+this is the impact effect on Pawns
 ```xml
   <EffecterDef Name="LaserLivingImpact">
     <defName>LaserLivingImpact</defName>
@@ -220,7 +191,37 @@ OgsLasers is a standalone Laser weapon system.
     <positionRadius>0.3</positionRadius>
   </EffecterDef>
 ```
+blood motes thrown on Pawn impact
+```xml
+  <ThingDef ParentName="MoteBase">
+    <defName>Mote_BloodPuff</defName>
+    <graphicData>
+      <texPath>Things/Mote/BodyImpact</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <fadeInTime>0.04</fadeInTime>
+      <solidTime>0.25</solidTime>
+      <fadeOutTime>0.1</fadeOutTime>
+    </mote>
+  </ThingDef>
+```
 
+```xml
+  <ThingDef ParentName="MoteBase">
+    <defName>Mote_Blood_Puff</defName>
+    <graphicData>
+      <texPath>Things/Mote/BodyImpact</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <fadeInTime>0.04</fadeInTime>
+      <solidTime>0.25</solidTime>
+      <fadeOutTime>0.1</fadeOutTime>
+    </mote>
+  </ThingDef>
+```
+Example final laser and weapon def
 ```xml
 <!-- ====================== Las Blast ===================== -->
 <ThingDef ParentName="Bullet_LaserGeneric" Class="OgsLasers.LaserBeamDef">
