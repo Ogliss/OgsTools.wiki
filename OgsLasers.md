@@ -224,7 +224,7 @@ OgsLasers is a standalone Laser weapon system.
 ```xml
 <!-- ====================== Las Blast ===================== -->
 <ThingDef ParentName="Bullet_LaserGeneric" Class="OgsLasers.LaserBeamDef">
-	<defName>OGI_Bullet_LasGun</defName>
+	<defName>Bullet_Lasgun</defName>
 	<label>las blast</label>
 	<description>A focused pinpoint laser beam which is strong enough to take an ordinary human arm off with one shot but is not as effective against the more durable alien bodies and stronger types of personal armour.</description>
 	<textures>
@@ -280,7 +280,7 @@ OgsLasers is a standalone Laser weapon system.
 			<verbClass>Verb_Shoot</verbClass>
 			<label>B</label>
 			<hasStandardCommand>true</hasStandardCommand>
-			<defaultProjectile>OGI_Bullet_LasGun</defaultProjectile>
+			<defaultProjectile>Bullet_Lasgun</defaultProjectile>
 			<warmupTime>0.75</warmupTime>
 			<range>31</range>
 			<ticksBetweenBurstShots>20</ticksBetweenBurstShots>
