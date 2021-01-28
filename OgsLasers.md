@@ -206,21 +206,6 @@ blood motes thrown on Pawn impact
     </mote>
   </ThingDef>
 ```
-
-```xml
-  <ThingDef ParentName="MoteBase">
-    <defName>Mote_Blood_Puff</defName>
-    <graphicData>
-      <texPath>Things/Mote/BodyImpact</texPath>
-    </graphicData>
-    <altitudeLayer>MoteOverhead</altitudeLayer>
-    <mote>
-      <fadeInTime>0.04</fadeInTime>
-      <solidTime>0.25</solidTime>
-      <fadeOutTime>0.1</fadeOutTime>
-    </mote>
-  </ThingDef>
-```
 Example final laser and weapon def
 ```xml
 <!-- ====================== Las Blast ===================== -->
